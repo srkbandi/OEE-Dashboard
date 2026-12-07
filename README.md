@@ -6,7 +6,7 @@ An end-to-end IT/OT data pipeline for a semiconductor assembly and test line. Si
 
 ## Why I built it
 
-On the shop floor, OEE is the number everyone argues about and few people can trace back to raw machine data. I wanted to build the whole chain myself, the way a plant would: a machine layer that publishes events, a broker, a store, and a calculation that holds up to an engineer's questions. It's the OT side of my [Mini-MES project](https://github.com/<your-username>/mini-mes).
+On the shop floor, OEE is the number everyone argues about and few people can trace back to raw machine data. I wanted to build the whole chain myself, the way a plant would: a machine layer that publishes events, a broker, a store, and a calculation that holds up to an engineer's questions. It's the OT side of my [Mini-MES project](https://github.com/srkbandi/Mini-MES).
 
 ## How it works
 
