@@ -1,0 +1,32 @@
+# One command runs the whole stack: broker, simulated machines, ingest and dashboard.
+#   docker compose up --build      then open http://localhost:8501
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: ["./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+
+  ingest:
+    build: .
+    command: python -m oee.ingest
+    environment: { MQTT_HOST: broker }
+    volumes: ["oee-data:/data"]
+    depends_on: [broker]
+    restart: unless-stopped
+
+  simulator:
+    build: .
+    command: python -m oee.simulator --live --speed 60
+    environment: { MQTT_HOST: broker }
+    depends_on: [broker, ingest]
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    volumes: ["oee-data:/data"]
+    depends_on: [ingest]
+
+volumes:
+  oee-data:
